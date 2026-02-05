@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .tabs-container {
+            max-width: 1270px;
+            margin: 0 auto;
+          
+        }
+
+        .tabs-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .tab-button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab-button:hover {
+            background: #f5f5f5;
+            transform: translateY(-2px);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(100deg, #5484DA 0%, #094279 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+            transform: scale(1.05);
+        }
+
+        .tabs-content {
+            position: relative;
+            min-height: 400px;
+        }
+
+        .tab-panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95);
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        .tab-panel.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        .tab-card-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 60px 0px;
+            align-items: center;
+        }
+
+        .tab-image {
+            display: flex;
+            align-items: center;
+            justify-content: left;
+        }
+
+        .tab-image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 55px;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+      
+
+        .tab-content-text h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .tab-content-text p {
+            font-size: 20px;
+            line-height: 30px;
+            color: #fff;
+            font-weight: 500;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            width: 90%;
+        }
+
+        .tab-content-text {
+            background: linear-gradient(90deg, #094279 0%, #5484DA 100%);
+            border-radius: 16px;
+            padding: 20px 40px;
+            box-shadow: 0px 11px 15px 0px rgba(0, 0, 0, 0.33);
+        }
+
+        @media (max-width: 768px) {
+            .tab-card-inner {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+                gap: 32px;
+            }
+
+            .tab-image img {
+                max-width: 100%;
+            }
+
+            .tab-content-text h2 {
+                font-size: 24px;
+            }
+
+            .tab-content-text p {
+                font-size: 16px;
+                line-height: 24px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tabs-container">
+        <!-- Tabs Navigation -->
+        <div class="tabs-navigation">
+            <button class="tab-button active" data-tab="0">Precision Structuring</button>
+            <button class="tab-button" data-tab="1">Lightning Search</button>
+            <button class="tab-button" data-tab="2">Professional Metadata</button>
+            <button class="tab-button" data-tab="3">Secure Distribution</button>
+            <button class="tab-button" data-tab="4">Secure Access</button>
+        </div>
+
+        <!-- Tabs Content -->
+        <div class="tabs-content">
+            <!-- Tab 1 -->
+            <div class="tab-panel active" data-panel="0">
+                <div class="tab-card">
+                    <div class="tab-card-inner">
+                        <div class="tab-image">
+                            <img src="https://ninja.webatlastech.com/wp-content/uploads/2026/02/21430-1.png">
+                        </div>
+                        <div class="tab-content-text">
+                            <h2>Precision Structuring</h2>
+                            <p>Go beyond folders with custom, hierarchical taxonomy that maps directly to your unique business structure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2 -->
+            <div class="tab-panel" data-panel="1">
+                <div class="tab-card">
+                    <div class="tab-card-inner">
+                        <div class="tab-image">
+                            <img src="https://ninja.webatlastech.com/wp-content/uploads/2026/02/MyApril6-1-1.jpg" alt="Lightning Search">
+                        </div>
+                        <div class="tab-content-text">
+                            <h2>Lightning Search</h2>
+                            <p>Find what you need instantly with powerful search capabilities that understand context and deliver precise results.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3 -->
+            <div class="tab-panel" data-panel="2">
+                <div class="tab-card">
+                    <div class="tab-card-inner">
+                        <div class="tab-image">
+                            <img src="https://ninja.webatlastech.com/wp-content/uploads/2026/02/7016010-1.jpg">
+                        </div>
+                        <div class="tab-content-text">
+                            <h2>Professional Metadata</h2>
+                            <p>Enrich your content with professional-grade metadata that enhances organization and discoverability.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4 -->
+            <div class="tab-panel" data-panel="3">
+                <div class="tab-card">
+                    <div class="tab-card-inner">
+                        <div class="tab-image">
+                            <img src="https://ninja.webatlastech.com/wp-content/uploads/2026/02/10207831-1.jpg" alt="Secure Distribution">
+                        </div>
+                        <div class="tab-content-text">
+                            <h2>Secure Distribution</h2>
+                            <p>Share your content safely with enterprise-level security and granular permission controls.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5 -->
+            <div class="tab-panel" data-panel="4">
+                <div class="tab-card">
+                    <div class="tab-card-inner">
+                        <div class="tab-image">
+                            <img src="https://ninja.webatlastech.com/wp-content/uploads/2026/02/Data_security_28-1.jpg" alt="Secure Access">
+                        </div>
+                        <div class="tab-content-text">
+                            <h2>Secure Access</h2>
+                            <p>Control who sees what with advanced access management and authentication protocols.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get all buttons and panels
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        function switchTab(index) {
+            // Remove active class from all buttons and panels
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabPanels.forEach(panel => panel.classList.remove('active'));
+
+            // Add active class to selected elements
+            tabButtons[index].classList.add('active');
+            tabPanels[index].classList.add('active');
+        }
+
+        // Add click event to tab buttons
+        tabButtons.forEach((button, index) => {
+            button.addEventListener('click', () => switchTab(index));
+        });
+    </script>
+</body>
+</html>
